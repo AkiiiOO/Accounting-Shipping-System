@@ -35,8 +35,15 @@ document.addEventListener("DOMContentLoaded", function() {
 
                             mainContent.innerHTML = newContent.innerHTML;
 
-                            // Update browser URL
+                            // Update browser URL FIRST
                             history.pushState(null, "", page);
+
+                            // Then load clients
+                            if (page.indexOf("ClientManagement.aspx") !== -1) {
+                                
+                                initializeExcelUpload();
+                                loadClients();
+                            }
 
                         } else {
 

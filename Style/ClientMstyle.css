@@ -333,3 +333,235 @@ textarea.form-control {
         padding: 15px;
     }
 }
+/* Table design */
+.client-table-container {
+    background: #fff;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.client-table-container h3 {
+    margin-bottom: 15px;
+}
+
+.client-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.client-table th,
+.client-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.client-table th {
+    background: #f4f4f4;
+    font-weight: bold;
+}
+
+.client-table tbody tr:hover {
+    background: #f9f9f9;
+}
+
+
+/* UPLOAD EXCEL MODAL */
+
+.upload-modal {
+    max-width: 650px;
+    width: 100%;
+}
+
+.upload-modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.upload-modal .modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.upload-modal .modal-header button {
+    border: none;
+    background: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.upload-modal .modal-body {
+    padding: 25px;
+}
+
+.excel-drop-area {
+    border: 2px dashed #b8c5d1;
+    border-radius: 10px;
+    padding: 45px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #fafafa;
+    transition: 0.2s;
+}
+
+.excel-drop-area:hover {
+    border-color: #2878d0;
+    background: #f1f7ff;
+}
+
+.excel-drop-area.drag-over {
+    border-color: #2878d0;
+    background: #eaf3ff;
+}
+
+.excel-drop-area .upload-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.excel-drop-area h3 {
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.excel-drop-area p {
+    color: #777;
+    margin: 5px 0;
+}
+
+.excel-drop-area span {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    margin-top: 12px;
+}
+
+#selectedExcelFile {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f3f7fb;
+    border-radius: 8px;
+}
+
+#excelFileName {
+    font-weight: bold;
+    margin-right: 10px;
+    word-break: break-word;
+}
+
+#selectedExcelFile button {
+    border: none;
+    background: none;
+    color: #d33;
+    cursor: pointer;
+}
+
+.upload-modal .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 15px 25px;
+    border-top: 1px solid #e5e5e5;
+}
+
+#continueExcelUpload:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* EXCEL PREVIEW SECTION */
+
+#excelPreviewSection {
+    margin-top: 5px;
+}
+
+#excelPreviewSection h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #263445;
+    margin: 0 0 8px;
+}
+
+#excelPreviewMessage {
+    font-size: 13px;
+    color: #7a8795;
+    margin: 0 0 20px;
+}
+
+/* TABLE CONTAINER */
+
+.excel-preview-table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+}
+
+/* TABLE */
+
+.excel-preview-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+/* TABLE HEADER */
+
+.excel-preview-table thead {
+    background: #f1f5f9;
+}
+
+.excel-preview-table th {
+    padding: 14px 16px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+/* TABLE BODY */
+
+.excel-preview-table td {
+    padding: 15px 16px;
+    color: #334155;
+    border-bottom: 1px solid #edf0f4;
+    white-space: nowrap;
+}
+
+.excel-preview-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.excel-preview-table tbody tr:hover {
+    background: #eef5ff;
+}
+
+.excel-preview-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* RECORD COUNT */
+
+#excelPreviewCount {
+    display: inline-block;
+    margin: 18px 0 0;
+    padding: 8px 13px;
+    background: #eff6ff;
+    color: #2563a8;
+    border: 1px solid #dbeafe;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
