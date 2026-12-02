@@ -64,19 +64,14 @@
                     <!-- FILE SELECTION SECTION -->
                     <div id="excelUploadSection">
 
-                        <div class="excel-drop-area"
-                             id="excelDropArea"
-                             onclick="document.getElementById('excelFileInput').click()">
+                        <div class="excel-drop-area" id="excelDropArea" onclick="document.getElementById('excelFileInput').click()">
 
                             <div class="upload-icon">&#128196;</div>
                             <h3>Drag and drop your Excel file here</h3>
                             <p>or click to browse your computer</p>
                             <span>Supported file: .xlsx</span>
 
-                            <input type="file"
-                                   id="excelFileInput"
-                                   accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                                   style="display:none;" />
+                            <input type="file" id="excelFileInput" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none;" />
 
                         </div>
 
@@ -119,7 +114,11 @@
                         </div>
 
                         <p id="excelPreviewCount"></p>
-
+                        
+                        <div class="excel-import-actions">
+                            <button type="button" id="importExcelBtn" onclick="importExcelClients()">Import Clients </button>
+                        </div>
+                        
                     </div>
 
                 </div>

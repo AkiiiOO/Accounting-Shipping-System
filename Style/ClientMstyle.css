@@ -565,3 +565,32 @@ textarea.form-control {
     font-size: 12px;
     font-weight: 600;
 }
+
+
+
+/* EXCEL IMPORT TO DATABASE BUTTON */
+.excel-import-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+#importExcelBtn {
+    background: #2878d0;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#importExcelBtn:hover {
+    background: #1e63b0;
+}
+
+#importExcelBtn:disabled {
+    background: #9bb9d8;
+    cursor: not-allowed;
+}

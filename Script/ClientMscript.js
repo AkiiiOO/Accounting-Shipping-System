@@ -252,6 +252,8 @@ function loadClients() {
 
 var selectedExcel = null;
 
+var previewedExcelClients = [];
+
 // Open upload modal
 function openUploadModal() {
 
@@ -437,6 +439,8 @@ function continueExcelUpload() {
 
 function displayExcelPreview(clients) {
 
+    previewedExcelClients = clients;
+    
     var tableBody = document.getElementById("excelPreviewTableBody");
 
     tableBody.innerHTML = "";
@@ -485,3 +489,77 @@ document.addEventListener("drop", function(e) {
     e.preventDefault();
 });
 
+
+function importExcelClients() {
+
+    if (previewedExcelClients.length === 0) {
+        alert("There are no client records to import.");
+        return;
+    }
+
+    var button = document.getElementById("importExcelBtn");
+
+    button.disabled = true;
+    button.textContent = "Importing...";
+
+    var xhr = new XMLHttpRequest();
+
+    xhr.open("POST", "ClientManagement.aspx/ImportClients", true);
+
+    xhr.setRequestHeader(
+        "Content-Type",
+        "application/json; charset=utf-8"
+    );
+
+    xhr.onreadystatechange = function() {
+
+        if (xhr.readyState === 4) {
+
+            button.disabled = false;
+            button.textContent = "Import Clients";
+
+            if (xhr.status === 200) {
+
+                try {
+
+                    var response = JSON.parse(xhr.responseText);
+                    var result = response.d;
+
+                    if (result.Success) {
+
+                        alert(result.Message);
+
+                        previewedExcelClients = [];
+
+                        closeUploadModal();
+
+                        document.getElementById("excelPreviewSection").style.display = "none";
+                        document.getElementById("excelUploadSection").style.display = "block";
+
+                        removeExcelFile();
+
+                        loadClients();
+
+                    } else {
+
+                        alert(result.Message);
+
+                    }
+
+                }
+                catch (error) {
+                    alert("Unable to process the import response.");
+                    console.log(xhr.responseText);
+                }
+
+            } else {
+
+                alert("Import request failed. Please check the server.");
+                console.log(xhr.responseText);
+
+            }
+        }
+    };
+
+    xhr.send(JSON.stringify({clients: previewedExcelClients}));
+}

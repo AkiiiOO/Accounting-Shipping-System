@@ -21,7 +21,12 @@ namespace new_project
         public string ContactNumber { get; set; }
         public string ClientStatus { get; set; }
     }
-
+    //Import excel to the database
+    public class ImportResult
+    {
+        public bool Success { get; set; }
+        public string Message { get; set; }
+    }
     public partial class ClientManagement : System.Web.UI.Page
     {
         private static  SqlConnection GetDatabase()
@@ -91,6 +96,70 @@ namespace new_project
             }
             return clients;
         }
+
+        [WebMethod]
+        public static ImportResult ImportClients(List<ClientInfo> clients)
+        {
+            ImportResult result = new ImportResult();
+
+            if (clients == null || clients.Count == 0)
+            {
+                result.Success = false;
+                result.Message = "No client records to import.";
+                return result;
+            }
+
+            using (SqlConnection con = GetDatabase())
+            {
+                con.Open();
+
+                SqlTransaction transaction = con.BeginTransaction();
+
+                try
+                {
+                    foreach (ClientInfo client in clients)
+                    {
+                        if (String.IsNullOrEmpty(client.ClientType.Trim()) ||
+                            String.IsNullOrEmpty(client.ClientName.Trim()))
+                        {
+                            throw new Exception(
+                                "Client Type and Client Name are required.");
+                        }
+
+                        string query = @"INSERT INTO Clients(ClientType, ClientName, ContactPerson, ContactNum)
+                                                      VALUES(@ClientType, @ClientName, @ContactPerson, @ContactNum)";
+
+                        using (SqlCommand cmd = new SqlCommand(query, con, transaction))
+                        {
+                            cmd.Parameters.AddWithValue("@ClientType", client.ClientType.Trim());
+
+                            cmd.Parameters.AddWithValue("@ClientName", client.ClientName.Trim());
+
+                            cmd.Parameters.AddWithValue("@ContactPerson",String.IsNullOrEmpty(client.ContactPerson)? (object)DBNull.Value: client.ContactPerson.Trim());
+
+                            cmd.Parameters.AddWithValue("@ContactNum",String.IsNullOrEmpty(client.ContactNumber)? (object)DBNull.Value: client.ContactNumber.Trim());
+
+                            cmd.ExecuteNonQuery();
+                        }
+                    }
+
+                    transaction.Commit();
+
+                    result.Success = true;
+                    result.Message = clients.Count + " client records imported successfully.";
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+
+                    result.Success = false;
+                    result.Message = "Import failed: " + ex.Message;
+                }
+            }
+
+            return result;
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
 
