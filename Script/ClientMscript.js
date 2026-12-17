@@ -123,10 +123,7 @@ function saveClient() {
 
     xhr.open("POST", url, true);
 
-    xhr.setRequestHeader(
-        "Content-Type",
-        "application/json; charset=utf-8"
-    );
+    xhr.setRequestHeader("Content-Type","application/json; charset=utf-8");
 
     xhr.onreadystatechange = function() {
 
@@ -158,7 +155,6 @@ function saveClient() {
         clientName: clientName
     };
 
-    // BREAKPOINT 5: Check the data being sent
     xhr.send(JSON.stringify(data));
 }
 
@@ -199,9 +195,9 @@ function loadClients() {
 
                 tableBody.innerHTML = "";
 
-                if (clients.length === 0) {
-                    tableBody.innerHTML =
-                        "<tr><td colspan='6'>No clients found.</td></tr>";
+                if (clients.length === 0) 
+                {
+                    tableBody.innerHTML ="<tr><td colspan='6'>No clients found.</td></tr>";
                     return;
                 }
 
@@ -211,14 +207,12 @@ function loadClients() {
 
                     var row = document.createElement("tr");
 
-                    var values = [
-                        client.ClientID,
-                        client.ClientType,
-                        client.ClientName,
-                        client.ContactPerson,
-                        client.ContactNumber,
-                        client.ClientStatus
-                    ];
+                    var values = [client.ClientID,
+                                  client.ClientType,
+                                  client.ClientName,
+                                  client.ContactPerson,
+                                  client.ContactNumber,
+                                  client.ClientStatus];
 
                     for (var j = 0; j < values.length; j++) {
 
@@ -235,7 +229,7 @@ function loadClients() {
 
             } else 
             {
-                console.log("Unable to load clients.");
+                console.log("Unab ;le to load clients.");
                 console.log("HTTP Status:", xhr.status);
                 console.log("Request URL:", url);
                 console.log("Server Error:", xhr.responseText);

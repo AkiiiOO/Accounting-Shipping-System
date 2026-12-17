@@ -130,6 +130,7 @@
                 </div>
             </div>
         </div>
+        
         <!-- Add Client Modal -->
         <div class="modal-overlay" id="addClientModal">
             <div class="client-modal">
